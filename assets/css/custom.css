@@ -211,8 +211,8 @@ html.dark .abname { color: #e4e4e4; }
 html.dark .abtext { color: #999; }
 
 /* sidebar-tabs tab 宽度自适应（覆盖 web-blog.css 固定 33.33%，使任意数量 tab 等分铺满）*/
-.sidebar-tabs .nav-tabs { display: flex; }
-.sidebar-tabs .nav-tabs > li { width: auto; flex: 1; }
+.sidebar-tabs .nav-tabs { display: flex !important; }
+.sidebar-tabs .nav-tabs > li { width: auto !important; flex: 1 1 0; float: none !important; }
 
 /* sidebar-tabs 深色补充（覆盖 web-blog.css .sidebar-tabs .nav-tabs #f5f5f5 / active #fff）*/
 html.dark .sidebar-tabs { border-color: #444 !important; }
