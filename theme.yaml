@@ -7,5 +7,5 @@ description: mtjo.net 博客主题（自 Thymeleaf 移植）
 logo: /themes/mtjo_blog/assets/img/logo.png
 website: https://mtjo.net
 repo: https://github.com/mtjo/sonic-theme-mtjo
-version: 1.0.9
+version: 1.1.0
 require: 1.1.0

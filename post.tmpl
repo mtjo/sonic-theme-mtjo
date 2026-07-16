@@ -51,7 +51,7 @@
         <div id="comment" class="comment comment-main">
             {{if or (eq .type "journal") (not .target.DisallowComment)}}
             <script defer src="{{.theme_base}}/assets/js/vue.min.js"></script>
-            <script defer src="{{.theme_base}}/assets/js/halo-comment.min.js"></script>
+            <script defer src="{{.theme_base}}/assets/js/halo-comment.min.js?v=5"></script>
             <halo-comment id="{{.target.ID}}" type="{{.type}}"></halo-comment>
             {{end}}
         </div>
