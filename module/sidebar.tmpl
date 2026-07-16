@@ -3,23 +3,12 @@
     <div class="sidebar-tabs">
         <ul id="myTab" class="nav nav-tabs">
             <li class="active"><a href="#latest" data-toggle="tab">最新文章</a></li>
-            <li><a href="#recommend" data-toggle="tab">推荐</a></li>
             <li><a href="#hot" data-toggle="tab">点击排行</a></li>
         </ul>
         <div class="tab-content">
             <div class="tab-pane active" id="latest">
                 <ol class="article-list">
                     {{range $i, $item := listLatestPost 10}}
-                    <li class="slide">
-                        <span class="li-icon li-icon-{{add $i 1}}">{{add $i 1}}</span>
-                        <a href="{{$item.FullPath}}">{{$item.Title}}</a>
-                    </li>
-                    {{end}}
-                </ol>
-            </div>
-            <div class="tab-pane" id="recommend">
-                <ol class="article-list">
-                    {{range $i, $item := listMostPopularPost 10}}
                     <li class="slide">
                         <span class="li-icon li-icon-{{add $i 1}}">{{add $i 1}}</span>
                         <a href="{{$item.FullPath}}">{{$item.Title}}</a>
