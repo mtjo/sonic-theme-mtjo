@@ -66,13 +66,13 @@
     </div>
     <div class="about panel panel-default">
         <div class="panel-heading">
-            <h3 class="panel-title">关于本站</h3>
+            <h3 class="panel-title">{{or .settings.about_title "关于本站"}}</h3>
         </div>
         <div class="panel-body">
             <ul>
-                <div class="avatar"><img src="{{.user.Avatar}}" alt=""/></div>
-                <p class="abname">{{.user.Nickname}}</p>
-                <p class="abtext">{{.user.Description}}</p>
+                <div class="avatar"><img src="{{or .settings.about_avatar .user.Avatar}}" alt=""/></div>
+                <p class="abname">{{or .settings.about_name .user.Nickname}}</p>
+                <p class="abtext">{{if .settings.about_desc}}{{noescape .settings.about_desc}}{{else}}{{.user.Description}}{{end}}</p>
             </ul>
         </div>
     </div>

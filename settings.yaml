@@ -46,6 +46,33 @@ nav:
       data-type: string
       default: message
       description: 在后台新建一个自定义页面(sheet)作为留言板并开启评论，这里填该页面的 slug（默认 message）
+about:
+  label: 关于本站
+  items:
+    about_title:
+      name: about_title
+      label: 面板标题
+      type: text
+      data-type: string
+      default: 关于本站
+    about_name:
+      name: about_name
+      label: 名称
+      type: text
+      data-type: string
+      description: 留空则使用博客用户昵称
+    about_desc:
+      name: about_desc
+      label: 描述
+      type: textarea
+      data-type: string
+      description: 支持 HTML，可写多行。留空则使用博客用户简介
+    about_avatar:
+      name: about_avatar
+      label: 头像
+      type: attachment
+      data-type: string
+      description: 留空则使用博客用户头像
 style:
   label: 外观设置
   items:
