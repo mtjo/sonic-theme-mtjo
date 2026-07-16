@@ -79,7 +79,8 @@ $(function () {
         if (pid && localStorage.getItem("post_liked_" + pid)) {
             $(this).addClass("liked");
         }
-    }).click(function (e) {
+    });
+    $(document).on("click", ".thumbs-button", function (e) {
         e.preventDefault();
         var btn = $(this);
         var pid = btn.data("post-id");
@@ -88,7 +89,9 @@ $(function () {
             layer.msg("您已经点过赞了");
             return;
         }
-        $.post(ctx + "api/content/posts/" + pid + "/likes", function (data) {
+        var apiUrl = ctx + "api/content/posts/" + pid + "/likes";
+        btn.addClass("loading");
+        $.post(apiUrl, function (data) {
             if (data.status == 200) {
                 var countEl = btn.find(".love-count");
                 countEl.text(parseInt(countEl.text()) + 1);
@@ -97,7 +100,11 @@ $(function () {
             } else {
                 layer.msg(data.message || "点赞失败");
             }
-        }).fail(function () { layer.msg("点赞失败，请稍后再试"); });
+        }).fail(function () {
+            layer.msg("点赞失败，请稍后再试");
+        }).always(function () {
+            btn.removeClass("loading");
+        });
     });
 
     // 图片预览
