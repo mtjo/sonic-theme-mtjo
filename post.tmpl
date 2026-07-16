@@ -31,7 +31,7 @@
                 {{noescape .post.Content}}
             </div>
             <div class="thumbs-content">
-                <span class="thumbs-button fa fa-thumbs-up" data-post-id="{{.post.ID}}"> 点赞 <span id="loveCount">{{.post.Likes}}</span></span>
+                <span class="thumbs-button fa fa-thumbs-up" data-post-id="{{.post.ID}}"> 点赞 <span class="love-count">{{.post.Likes}}</span></span>
                 <span class="reward-button fa fa-money"> 打赏
                     <p class="reward-content">
                         <span class="reward-img"><img src="{{or .settings.reward_wechat (printf "%s/assets/img/wechar.JPG" .theme_base)}}"/><br/>微信赞赏</span>
@@ -74,21 +74,24 @@ $(function () {
     if (window.hljs) { hljs.highlightAll(); }
 
     // 点赞（localStorage 防重复）
-    var pid = $(".thumbs-button").data("post-id");
-    if (pid && localStorage.getItem("post_liked_" + pid)) {
-        $(".thumbs-button").addClass("liked");
-    }
-    $(".thumbs-button").click(function () {
+    $(".thumbs-button").each(function () {
         var pid = $(this).data("post-id");
+        if (pid && localStorage.getItem("post_liked_" + pid)) {
+            $(this).addClass("liked");
+        }
+    }).click(function (e) {
+        e.preventDefault();
+        var btn = $(this);
+        var pid = btn.data("post-id");
         var key = "post_liked_" + pid;
         if (localStorage.getItem(key)) {
             layer.msg("您已经点过赞了");
             return;
         }
-        var btn = $(this);
         $.post(ctx + "api/content/posts/" + pid + "/likes", function (data) {
             if (data.status == 200) {
-                $("#loveCount").text(parseInt($("#loveCount").text()) + 1);
+                var countEl = btn.find(".love-count");
+                countEl.text(parseInt(countEl.text()) + 1);
                 localStorage.setItem(key, "1");
                 btn.addClass("liked");
             } else {
