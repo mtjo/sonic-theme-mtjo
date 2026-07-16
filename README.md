@@ -2,6 +2,10 @@
 
 mtjo.net 博客主题，用于 [Sonic](https://github.com/go-sonic/sonic) 博客平台（自 Thymeleaf 移植）。
 
+## 预览
+
+![主题预览](./screenshot.png)
+
 ## 安装
 
 在 Sonic 后台「主题管理」中通过以下方式安装：
