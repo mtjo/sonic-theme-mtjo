@@ -46,7 +46,13 @@
 <script src="{{.theme_base}}/assets/js/web-blog.js"></script>
 <script>
 $(function () {
-    if (window.hljs) { hljs.highlightAll(); }
+    if (window.hljs) {
+        if (typeof hljs.highlightAll === "function") {
+            hljs.highlightAll();
+        } else {
+            $("pre code").each(function () { hljs.highlightBlock(this); });
+        }
+    }
     $(".article-body img").click(function () {
         var src = $(this).attr("src");
         if (src) { layer.open({type: 1, title: false, closeBtn: 1, area: '60%', shadeClose: true, content: '<img style="width: 100%" src="' + src + '"/>'}); }

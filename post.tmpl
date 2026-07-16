@@ -70,8 +70,14 @@
 <script src="{{.theme_base}}/assets/js/web-blog.js"></script>
 <script>
 $(function () {
-    // 代码高亮
-    if (window.hljs) { hljs.highlightAll(); }
+    // 代码高亮（兼容 highlight.js 新旧版本 API）
+    if (window.hljs) {
+        if (typeof hljs.highlightAll === "function") {
+            hljs.highlightAll();
+        } else {
+            $("pre code").each(function () { hljs.highlightBlock(this); });
+        }
+    }
 
     // 点赞（localStorage 防重复）
     $(".thumbs-button").each(function () {
