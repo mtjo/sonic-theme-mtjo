@@ -1,0 +1,26 @@
+{{- define "mtjo_blog/module/post-list" -}}
+{{range .posts.Content}}
+<div class="blogs">
+    {{if .Topped}}<span class="fa fa-superscript-top superscript superscript-top"></span>{{end}}
+    <span class="blogpic">
+        <a href="{{.FullPath}}"><img src="{{.Thumbnail}}"/></a>
+        {{if gt (len .Categories) 0}}
+        <span class="blog-type"><a href="{{(index .Categories 0).FullPath}}">{{(index .Categories 0).Name}}</a></span>
+        {{end}}
+    </span>
+    <h3 class="blogtitle"><a href="{{.FullPath}}">{{.Title}}</a></h3>
+    <p class="blogtext">{{.Summary}}</p>
+    <div class="bloginfo">
+        <ul>
+            <li><span class="fa fa-clock-o"></span><span>{{unix_milli_time_format "2006-01-02 15:04:05" .CreateTime}}</span></li>
+            <li><span class="fa fa-eye"></span><span>{{.Visits}}</span></li>
+            <li><a class="comment-link-a" href="{{.FullPath}}#comment"><span class="fa fa-comments-o"></span><span>{{.CommentCount}}</span></a></li>
+        </ul>
+        <a class="read-more" href="{{.FullPath}}">阅读全文</a>
+    </div>
+</div>
+{{end}}
+{{if .posts.IsEmpty}}
+<div class="no-article-content">Sorry, 暂未发现任何文章~</div>
+{{end}}
+{{- end -}}

@@ -1,0 +1,84 @@
+beian:
+  label: 备案设置
+  items:
+    icp_text:
+      name: icp_text
+      label: ICP备案号
+      type: text
+      data-type: string
+    icp_link:
+      name: icp_link
+      label: ICP备案跳转链接
+      type: text
+      data-type: string
+      default: https://beian.miit.gov.cn/
+    gongan_text:
+      name: gongan_text
+      label: 公安联网备案号
+      type: text
+      data-type: string
+    gongan_link:
+      name: gongan_link
+      label: 公安联网备案跳转链接
+      type: text
+      data-type: string
+      default: https://www.beian.gov.cn/portal/registerSystemInfo
+reward:
+  label: 打赏设置
+  items:
+    reward_wechat:
+      name: reward_wechat
+      label: 微信赞赏二维码
+      type: attachment
+      data-type: string
+    reward_alipay:
+      name: reward_alipay
+      label: 支付宝赞赏二维码
+      type: attachment
+      data-type: string
+nav:
+  label: 导航设置
+  items:
+    message_board_slug:
+      name: message_board_slug
+      label: 留言板页面slug
+      type: text
+      data-type: string
+      default: message
+      description: 在后台新建一个自定义页面(sheet)作为留言板并开启评论，这里填该页面的 slug（默认 message）
+style:
+  label: 外观设置
+  items:
+    color_scheme:
+      name: color_scheme
+      label: 默认配色
+      type: radio
+      data-type: string
+      default: "system"
+      options:
+        - label: 跟随系统
+          value: system
+        - label: 深色
+          value: dark
+        - label: 浅色
+          value: light
+    enable_change_color_scheme:
+      name: enable_change_color_scheme
+      label: 允许访客切换配色
+      type: switch
+      data-type: bool
+      default: true
+    dark_image_invert:
+      name: dark_image_invert
+      label: 深色模式图片反色
+      type: radio
+      data-type: string
+      default: "content"
+      description: 深色模式下将图片反色，使白底图片融入深色背景。彩色照片反色会出现底片效果，一般建议仅正文。
+      options:
+        - label: 关闭
+          value: "off"
+        - label: 仅文章/日志正文图片
+          value: content
+        - label: 全站所有图片
+          value: all

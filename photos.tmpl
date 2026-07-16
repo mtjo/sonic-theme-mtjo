@@ -1,0 +1,53 @@
+{{- define "mtjo_blog/photos" -}}
+<!DOCTYPE html>
+<html lang="zh" class="{{if eq .settings.color_scheme "dark"}}dark{{else if eq .settings.color_scheme "light"}}light{{end}}">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="{{.meta_keywords}}">
+    <meta name="description" content="{{.meta_description}}">
+    <title>图库 - {{.blog_title}}</title>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/font-icon/icon.css?v=2"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-common.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-blog.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/custom.css?v=4"/>
+</head>
+<body>
+<header id="header">{{template "mtjo_blog/module/navbar" .}}</header>
+<div class="container content">
+    <div class="main">
+        <div class="page-title-bar"><h2>图库</h2></div>
+        <div class="photo-list">
+            {{range .photos.Content}}
+            <div class="photo-item">
+                <a href="{{.URL}}" target="_blank" title="{{.Description}}">
+                    <img src="{{.Thumbnail}}" alt="{{.Name}}"/>
+                </a>
+                <p class="photo-name">{{.Name}}</p>
+                {{if .Location}}<p class="photo-location"><i class="fa fa-map-marker"></i> {{.Location}}</p>{{end}}
+            </div>
+            {{end}}
+            {{if .photos.IsEmpty}}<div class="no-article-content">暂无照片~</div>{{end}}
+        </div>
+        {{template "mtjo_blog/module/pagination" (dict "pagination" (photosPagination .photos.PageNum .photos.Pages 3))}}
+    </div>
+    {{template "mtjo_blog/module/sidebar" .}}
+</div>
+{{template "mtjo_blog/module/footer" .}}
+<div class="return_top"><a class="fa fa-arrow-up"></a></div>
+<script src="{{.theme_base}}/assets/js/jquery.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/layer/layer.js"></script>
+<script src="{{.theme_base}}/assets/js/hc-sticky.js"></script>
+<script src="{{.theme_base}}/assets/js/web-blog.js"></script>
+<script>
+$(function () {
+    $(".photo-item img").click(function (e) {
+        e.preventDefault();
+        var src = $(this).closest("a").attr("href");
+        if (src) { layer.open({type: 1, title: false, closeBtn: 1, area: '70%', shadeClose: true, content: '<img style="width: 100%" src="' + src + '"/>'}); }
+    });
+});
+</script>
+{{- end -}}

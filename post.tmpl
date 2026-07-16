@@ -1,0 +1,111 @@
+{{define "mtjo_blog/post"}}
+<!DOCTYPE html>
+<html lang="zh" class="{{if eq .settings.color_scheme "dark"}}dark{{else if eq .settings.color_scheme "light"}}light{{end}}">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="{{.meta_keywords}}">
+    <meta name="description" content="{{.meta_description}}">
+    <title>{{.post.Title}} - {{.blog_title}}</title>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/font-icon/icon.css?v=2"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/github-markdown.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/highlight.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-common.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-blog.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/custom.css?v=4"/>
+</head>
+<body>
+<header id="header">{{template "mtjo_blog/module/navbar" .}}</header>
+<div class="container content">
+    <div class="main">
+        <div class="article-main">
+            <h3 class="article-title">{{.post.Title}}</h3>
+            <div class="article-meta">发布于 <span>{{unix_milli_time_format "2006-01-02 15:04:05" .post.CreateTime}}</span>
+                &nbsp;|&nbsp;
+                {{range .categories}}<span>{{.Name}}</span>{{end}}
+                &nbsp;|&nbsp; 浏览（<span>{{.post.Visits}}</span>）&nbsp;|&nbsp; 评论（<span>{{.post.CommentCount}}</span>）
+            </div>
+            <hr class="hr0"/>
+            <div class="article-body markdown-body">
+                {{noescape .post.Content}}
+            </div>
+            <div class="thumbs-content">
+                <span class="thumbs-button fa fa-thumbs-up" data-post-id="{{.post.ID}}"> 点赞 <span id="loveCount">{{.post.Likes}}</span></span>
+                <span class="reward-button fa fa-money"> 打赏
+                    <p class="reward-content">
+                        <span class="reward-img"><img src="{{or .settings.reward_wechat (printf "%s/assets/img/wechar.JPG" .theme_base)}}"/><br/>微信赞赏</span>
+                        <span class="reward-img"><img src="{{or .settings.reward_alipay (printf "%s/assets/img/alipay.JPG" .theme_base)}}"/><br/>支付宝赞赏</span>
+                    </p>
+                    <span class="reward-bottom"></span>
+                    <span class="reward-bottom-top"></span>
+                </span>
+            </div>
+            {{if or .prevPost .nextPost}}
+            <div class="article-nav">
+                {{if .prevPost}}<span class="prev"><a href="{{.prevPost.FullPath}}">&laquo; {{.prevPost.Title}}</a></span>{{end}}
+                {{if .nextPost}}<span class="next"><a href="{{.nextPost.FullPath}}">{{.nextPost.Title}} &raquo;</a></span>{{end}}
+            </div>
+            {{end}}
+        </div>
+        <div id="comment" class="comment comment-main">
+            {{if or (eq .type "journal") (not .target.DisallowComment)}}
+            <script defer src="{{.theme_base}}/assets/js/vue.min.js"></script>
+            <script defer src="{{.theme_base}}/assets/js/halo-comment.min.js"></script>
+            <halo-comment id="{{.target.ID}}" type="{{.type}}"></halo-comment>
+            {{end}}
+        </div>
+    </div>
+    {{template "mtjo_blog/module/sidebar" .}}
+</div>
+{{template "mtjo_blog/module/footer" .}}
+<div class="return_top"><a class="fa fa-arrow-up"></a></div>
+<script>var ctx = "{{.context}}";</script>
+<script src="{{.theme_base}}/assets/js/jquery.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.js"></script>
+<script src="{{.theme_base}}/assets/js/highlight.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/layer/layer.js"></script>
+<script src="{{.theme_base}}/assets/js/tagcloud.js"></script>
+<script src="{{.theme_base}}/assets/js/hc-sticky.js"></script>
+<script src="{{.theme_base}}/assets/js/web-blog.js"></script>
+<script>
+$(function () {
+    // 代码高亮
+    if (window.hljs) { hljs.highlightAll(); }
+
+    // 点赞（localStorage 防重复）
+    var pid = $(".thumbs-button").data("post-id");
+    if (pid && localStorage.getItem("post_liked_" + pid)) {
+        $(".thumbs-button").addClass("liked");
+    }
+    $(".thumbs-button").click(function () {
+        var pid = $(this).data("post-id");
+        var key = "post_liked_" + pid;
+        if (localStorage.getItem(key)) {
+            layer.msg("您已经点过赞了");
+            return;
+        }
+        var btn = $(this);
+        $.post(ctx + "api/content/posts/" + pid + "/likes", function (data) {
+            if (data.status == 200) {
+                $("#loveCount").text(parseInt($("#loveCount").text()) + 1);
+                localStorage.setItem(key, "1");
+                btn.addClass("liked");
+            } else {
+                layer.msg(data.message || "点赞失败");
+            }
+        }).fail(function () { layer.msg("点赞失败，请稍后再试"); });
+    });
+
+    // 图片预览
+    $(".article-body img").click(function () {
+        var src = $(this).attr("src");
+        if (src) {
+            layer.open({type: 1, title: false, closeBtn: 1, area: '60%', shadeClose: true, content: '<img style="width: 100%" alt="image" src="' + src + '"/>'});
+        }
+    });
+});
+</script>
+</body>
+</html>
+{{end}}

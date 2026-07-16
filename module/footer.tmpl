@@ -1,0 +1,18 @@
+{{- define "mtjo_blog/module/footer" -}}
+<div class="copyright-dark copyright-section">
+    <p>
+        Copyright &copy; {{now.Year}}. {{.blog_title}} ·
+        {{if .settings.icp_text}}
+        <a target="_blank" href="{{.settings.icp_link}}">{{.settings.icp_text}}</a>
+        {{end}}
+        <br/>
+        {{if .settings.gongan_text}}
+        <a target="_blank" href="{{.settings.gongan_link}}">
+            <img src="{{.theme_base}}/assets/img/bntp.png"/>{{.settings.gongan_text}}
+        </a>
+        {{end}}
+        Powered by <a href="{{.blog_url}}" target="_blank">{{.blog_title}}</a>
+    </p>
+    {{template "global.statistics" .}}
+</div>
+{{- end -}}

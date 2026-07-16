@@ -1,0 +1,11 @@
+id: mtjo_blog
+name: Blog
+author:
+  name: mtjo
+  website: https://mtjo.net
+description: mtjo.net 博客主题（自 Thymeleaf 移植）
+logo: /themes/mtjo_blog/assets/img/logo.png
+website: https://mtjo.net
+repo: https://github.com/mtjo/sonic-theme-mtjo
+version: 1.0.5
+require: 1.1.0

@@ -1,0 +1,45 @@
+{{- define "mtjo_blog/journals" -}}
+<!DOCTYPE html>
+<html lang="zh" class="{{if eq .settings.color_scheme "dark"}}dark{{else if eq .settings.color_scheme "light"}}light{{end}}">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="{{.meta_keywords}}">
+    <meta name="description" content="{{.meta_description}}">
+    <title>日志 - {{.blog_title}}</title>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/font-icon/icon.css?v=2"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/github-markdown.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-common.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-blog.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/custom.css?v=4"/>
+</head>
+<body>
+<header id="header">{{template "mtjo_blog/module/navbar" .}}</header>
+<div class="container content">
+    <div class="main">
+        <div class="page-title-bar"><h2>日志</h2></div>
+        <div class="journal-list">
+            {{range .journals.Content}}
+            <div class="journal-item">
+                <div class="journal-content markdown-body">{{noescape .Content}}</div>
+                <div class="journal-meta">
+                    <span><i class="fa fa-clock-o"></i> {{unix_milli_time_format "2006-01-02 15:04" .CreateTime}}</span>
+                    <span><i class="fa fa-thumbs-o-up"></i> {{.Likes}}</span>
+                    <span><i class="fa fa-comments-o"></i> {{.CommentCount}}</span>
+                </div>
+            </div>
+            {{end}}
+            {{if .journals.IsEmpty}}<div class="no-article-content">暂无日志~</div>{{end}}
+        </div>
+        {{template "mtjo_blog/module/pagination" (dict "pagination" (journalsPagination .journals.PageNum .journals.Pages 3))}}
+    </div>
+    {{template "mtjo_blog/module/sidebar" .}}
+</div>
+{{template "mtjo_blog/module/footer" .}}
+<div class="return_top"><a class="fa fa-arrow-up"></a></div>
+<script src="{{.theme_base}}/assets/js/jquery.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.js"></script>
+<script src="{{.theme_base}}/assets/js/hc-sticky.js"></script>
+<script src="{{.theme_base}}/assets/js/web-blog.js"></script>
+{{- end -}}

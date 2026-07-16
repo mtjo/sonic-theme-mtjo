@@ -1,0 +1,56 @@
+{{- define "mtjo_blog/sheet" -}}
+<!DOCTYPE html>
+<html lang="zh" class="{{if eq .settings.color_scheme "dark"}}dark{{else if eq .settings.color_scheme "light"}}light{{end}}">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="{{.meta_keywords}}">
+    <meta name="description" content="{{.meta_description}}">
+    <title>{{.post.Title}} - {{.blog_title}}</title>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/libs/font-icon/icon.css?v=2"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/github-markdown.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/highlight.min.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-common.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/web-blog.css"/>
+    <link rel="stylesheet" href="{{.theme_base}}/assets/css/custom.css?v=4"/>
+</head>
+<body>
+<header id="header">{{template "mtjo_blog/module/navbar" .}}</header>
+<div class="container content">
+    <div class="main">
+        <div class="article-main">
+            <h3 class="article-title">{{.post.Title}}</h3>
+            <hr class="hr0"/>
+            <div class="article-body markdown-body">
+                {{noescape .post.Content}}
+            </div>
+        </div>
+        <div id="comment" class="comment comment-main">
+            {{if or (eq .type "journal") (not .target.DisallowComment)}}
+            <script defer src="{{.theme_base}}/assets/js/vue.min.js"></script>
+            <script defer src="{{.theme_base}}/assets/js/halo-comment.min.js"></script>
+            <halo-comment id="{{.target.ID}}" type="{{.type}}"></halo-comment>
+            {{end}}
+        </div>
+    </div>
+    {{template "mtjo_blog/module/sidebar" .}}
+</div>
+{{template "mtjo_blog/module/footer" .}}
+<div class="return_top"><a class="fa fa-arrow-up"></a></div>
+<script src="{{.theme_base}}/assets/js/jquery.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/bootstrap/bootstrap.min.js"></script>
+<script src="{{.theme_base}}/assets/js/highlight.min.js"></script>
+<script src="{{.theme_base}}/assets/libs/layer/layer.js"></script>
+<script src="{{.theme_base}}/assets/js/hc-sticky.js"></script>
+<script src="{{.theme_base}}/assets/js/web-blog.js"></script>
+<script>
+$(function () {
+    if (window.hljs) { hljs.highlightAll(); }
+    $(".article-body img").click(function () {
+        var src = $(this).attr("src");
+        if (src) { layer.open({type: 1, title: false, closeBtn: 1, area: '60%', shadeClose: true, content: '<img style="width: 100%" src="' + src + '"/>'}); }
+    });
+});
+</script>
+{{- end -}}

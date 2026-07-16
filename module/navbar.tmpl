@@ -1,0 +1,113 @@
+{{- define "mtjo_blog/module/navbar" -}}
+<script>
+// 配色初始化（尽早执行，避免页面闪烁）
+(function () {
+    var defaultScheme = "{{or .settings.color_scheme "system"}}";
+    var enableChange = {{if .settings.enable_change_color_scheme}}true{{else}}false{{end}};
+    var imageInvert = "{{or .settings.dark_image_invert "content"}}";
+    if (imageInvert === "content" || imageInvert === "all") {
+        document.documentElement.classList.add("img-invert-" + imageInvert);
+    }
+    var storageKey = "color-scheme";
+    function sysDark() { return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }
+    function currentScheme() { var s = localStorage.getItem(storageKey); return s || defaultScheme; }
+    function isDark(s) { return s === "dark" || (s === "system" && sysDark()); }
+    function apply(s) {
+        var d = isDark(s);
+        document.documentElement.classList.toggle("dark", d);
+        document.documentElement.classList.toggle("light", !d);
+        var icon = document.getElementById("themeToggleIcon");
+        if (icon) { icon.className = "fa " + (s === "light" ? "fa-sun-o" : s === "dark" ? "fa-moon-o" : "fa-desktop"); }
+    }
+    window.__theme = { apply: apply, current: currentScheme };
+    apply(currentScheme());
+    if (window.matchMedia) {
+        var mql = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mql.addEventListener) { mql.addEventListener("change", function () { if (currentScheme() === "system") apply("system"); }); }
+        else if (mql.addListener) { mql.addListener(function () { if (currentScheme() === "system") apply("system"); }); }
+    }
+})();
+</script>
+<nav id="navbar" class="navbar navbar-default ">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="logo-a" href="{{.blog_url}}">
+                <img src="{{.theme_base}}/assets/img/logo.png" alt="logo" />
+            </a>
+        </div>
+        <div class="collapse navbar-collapse navbar-left" aria-expanded="false">
+            <ul class="nav navbar-nav">
+                <li class="{{if .is_index}}active{{end}}">
+                    <a href="{{.blog_url}}">首页</a>
+                </li>
+                {{range $category := listCategoryAsTree}}
+                {{$hasChildren := gt (len $category.Children) 0}}
+                <li class="{{if $.is_category}}{{if eq $.category.ID $category.ID}}active {{end}}{{end}}{{if $hasChildren}}dropdown{{end}}">
+                    <a href="{{if $hasChildren}}#{{else}}{{$category.FullPath}}{{end}}" class="{{if $hasChildren}}dropdown-toggle{{end}}" {{if $hasChildren}}data-toggle="dropdown"{{end}}>
+                        <span>{{$category.Name}}</span>
+                        {{if $hasChildren}}<b class="caret"></b>{{end}}
+                    </a>
+                    {{if $hasChildren}}
+                    <ul class="dropdown-menu">
+                        {{range $node := $category.Children}}
+                        <li><a href="{{$node.FullPath}}">{{$node.Name}}</a></li>
+                        {{end}}
+                    </ul>
+                    {{end}}
+                </li>
+                {{end}}
+                {{if .settings.message_board_slug}}
+                <li class="{{if .is_sheet}}active{{end}}">
+                    <a href="{{.context}}s/{{.settings.message_board_slug}}">留言板</a>
+                </li>
+                {{end}}
+            </ul>
+        </div>
+        <div class="collapse navbar-collapse navbar-right" aria-expanded="false">
+            <ul class="nav navbar-nav">
+                {{if .settings.enable_change_color_scheme}}
+                <li class="theme-switch">
+                    <a id="themeToggle" title="切换配色（跟随系统 / 浅色 / 深色）"><i id="themeToggleIcon" class="fa fa-desktop"></i></a>
+                </li>
+                {{end}}
+                <li>
+                    <a><input type="text" class="form-control" id="search_input" style="height: 30px;width: 200px; display: inline-block" placeholder="请输入关键词"/>
+                        <i id="search_button" class="fa fa-search search-btn"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    function doSearch() {
+        var k = document.getElementById("search_input").value;
+        if (k) { window.location.href = "{{.context}}search?keyword=" + encodeURIComponent(k); }
+    }
+    var sb = document.getElementById("search_button");
+    if (sb) sb.addEventListener("click", doSearch);
+    var si = document.getElementById("search_input");
+    if (si) si.addEventListener("keydown", function (e) { if (e.keyCode === 13) doSearch(); });
+
+    // 配色切换按钮（循环：system -> light -> dark -> system）
+    var tBtn = document.getElementById("themeToggle");
+    if (tBtn && window.__theme) {
+        tBtn.style.cursor = "pointer";
+        tBtn.addEventListener("click", function () {
+            var order = ["system", "light", "dark"];
+            var cur = window.__theme.current();
+            var next = order[(order.indexOf(cur) + 1) % order.length];
+            try { localStorage.setItem("color-scheme", next); } catch (e) {}
+            window.__theme.apply(next);
+        });
+    }
+});
+</script>
+{{- end -}}

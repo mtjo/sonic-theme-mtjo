@@ -1,0 +1,14 @@
+{{- define "mtjo_blog/module/pagination" -}}
+{{$p := .pagination}}
+{{if or $p.HasPrev $p.HasNext}}
+<div id="pagebar">
+    <div class="pagination">
+        {{if $p.HasPrev}}<a href="{{$p.PrevPageFullPath}}" class="page-prev">&laquo; 上一页</a>{{end}}
+        {{range $p.RainbowPages}}
+        <a href="{{.FullPath}}" class="page-num{{if .IsCurrent}} active{{end}}">{{.Page}}</a>
+        {{end}}
+        {{if $p.HasNext}}<a href="{{$p.NextPageFullPath}}" class="page-next">下一页 &raquo;</a>{{end}}
+    </div>
+</div>
+{{end}}
+{{- end -}}

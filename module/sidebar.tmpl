@@ -1,0 +1,95 @@
+{{- define "mtjo_blog/module/sidebar" -}}
+<div class="sidebar">
+    <div class="sidebar-tabs">
+        <ul id="myTab" class="nav nav-tabs">
+            <li class="active"><a href="#latest" data-toggle="tab">最新文章</a></li>
+            <li><a href="#recommend" data-toggle="tab">推荐</a></li>
+            <li><a href="#hot" data-toggle="tab">点击排行</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane active" id="latest">
+                <ol class="article-list">
+                    {{range $i, $item := listLatestPost 10}}
+                    <li class="slide">
+                        <span class="li-icon li-icon-{{add $i 1}}">{{add $i 1}}</span>
+                        <a href="{{$item.FullPath}}">{{$item.Title}}</a>
+                    </li>
+                    {{end}}
+                </ol>
+            </div>
+            <div class="tab-pane" id="recommend">
+                <ol class="article-list">
+                    {{range $i, $item := listMostPopularPost 10}}
+                    <li class="slide">
+                        <span class="li-icon li-icon-{{add $i 1}}">{{add $i 1}}</span>
+                        <a href="{{$item.FullPath}}">{{$item.Title}}</a>
+                    </li>
+                    {{end}}
+                </ol>
+            </div>
+            <div class="tab-pane" id="hot">
+                <ol class="article-list">
+                    {{range $i, $item := listMostPopularPost 10}}
+                    <li class="slide">
+                        <span class="li-icon li-icon-{{add $i 1}}">{{add $i 1}}</span>
+                        <a href="{{$item.FullPath}}">{{$item.Title}}</a>
+                    </li>
+                    {{end}}
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="tag panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">标签云</h3>
+        </div>
+        <div class="panel-body" id="tagcloud" style="overflow: hidden">
+            {{range $item := getAllTag}}
+            <a class="btn btn-default btn-xs" href="{{$item.FullPath}}">{{$item.Name}}</a>
+            {{end}}
+        </div>
+    </div>
+    {{$stats := getStatisticsData}}
+    <div class="webinfo panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">网站信息</h3>
+        </div>
+        <div class="panel-body">
+            <ul>
+                <li><i class="fa fa-users fa-fw"></i> 浏览总数：<span>{{$stats.VisitCount}}</span></li>
+                <li><i class="fa fa-file fa-fw"></i> 文章总数：<span>{{$stats.PostCount}}</span> 篇</li>
+                <li><i class="fa fa-tags fa-fw"></i> 标签总数：<span>{{$stats.TagCount}}</span> 个</li>
+                <li><i class="fa fa-folder-open fa-fw"></i> 分类总数：<span>{{$stats.CategoryCount}}</span> 个</li>
+                <li><i class="fa fa-comments fa-fw"></i> 留言数量：<span>{{$stats.CommentCount}}</span> 条</li>
+            </ul>
+        </div>
+    </div>
+    <div class="about panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">关于本站</h3>
+        </div>
+        <div class="panel-body">
+            <ul>
+                <div class="avatar"><img src="{{.user.Avatar}}" alt=""/></div>
+                <p class="abname">{{.user.Nickname}}</p>
+                <p class="abtext">{{.user.Description}}</p>
+            </ul>
+        </div>
+    </div>
+    {{$links := listLinks}}
+    {{if gt (len $links) 0}}
+    <div class="link panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">友情链接</h3>
+        </div>
+        <div class="panel-body">
+            <ul>
+                {{range $item := $links}}
+                <li><a href="{{$item.URL}}" target="_blank">{{$item.Name}}</a></li>
+                {{end}}
+            </ul>
+        </div>
+    </div>
+    {{end}}
+</div>
+{{- end -}}
